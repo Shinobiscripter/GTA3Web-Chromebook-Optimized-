@@ -1,0 +1,135 @@
+/* GTA III's frontend uses a muted comic collage, amber type and a green selection band. */
+#launchOverlay {
+	position: fixed;
+	inset: 0;
+	z-index: 901;
+	overflow: auto;
+	background: #111018;
+	color: #ffbf53;
+	font: 1rem/1.35 system-ui, sans-serif;
+	color-scheme: dark;
+}
+.launcher-frame {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	display: grid;
+	grid-template-rows: minmax(79%, 1fr) 8% 13%;
+	height: 100%;
+	min-height: 450px;
+	background: #454454 center / 100% 100% no-repeat url("launcher/menu-background.webp");
+}
+.launcher-content {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 8px 0;
+	text-align: center;
+}
+#launcherTitle {
+	margin: 0 0 clamp(7px, 1.6vh, 16px);
+	width: min(48vw, 340px);
+	line-height: 0;
+}
+#launcherTitle img { width: 100%; height: auto; max-height: clamp(87px, 22vh, 230px); object-fit: contain; }
+.launcher-profiles {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.launcher-profiles legend {
+	margin: 0 auto 7px;
+	padding: 0 10px;
+	color: #fff1cf;
+	font-weight: 800;
+	text-shadow: 0 2px 3px #0d0a15;
+}
+.launcher-profiles label {
+	display: grid;
+	position: relative;
+	width: 100%;
+	place-items: center;
+	min-height: 44px;
+	cursor: pointer;
+}
+.launcher-profiles input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.launcher-profiles label > span, #startGame {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	padding: 7px 8px;
+	font-family: "Arial Black", system-ui, sans-serif;
+	font-size: clamp(17px, 3.4vw, 31px);
+	font-weight: 1000;
+	line-height: 1;
+	letter-spacing: .01em;
+	text-transform: lowercase;
+	text-shadow: 0 2px #20160e, 1px 0 #20160e, -1px 0 #20160e;
+}
+.launcher-profiles label small {
+	margin-inline-start: .35em;
+	color: #fff4d8;
+	font: 700 .54em/1 system-ui, sans-serif;
+	white-space: nowrap;
+}
+.launcher-profiles input:checked + span { background: #4e6b4ed9; color: #ffe198; }
+.launcher-profiles input:focus-visible + span, #startGame:focus-visible {
+	outline: 2px solid #fff1cd;
+	outline-offset: -2px;
+}
+@media (hover: hover) {
+	.launcher-profiles label:hover > span, #startGame:hover { box-shadow: inset 0 0 0 900px #ffefc418; }
+}
+#startGame {
+	margin-top: 5px;
+	border: 0;
+	background: #1a171c66;
+	color: #ffc76a;
+	cursor: pointer;
+}
+#profileHint {
+	margin: 8px 8px 0;
+	color: #fff4e0;
+	font-size: .78rem;
+	text-shadow: 0 2px 3px #08060c;
+}
+.launcher-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 18px;
+	margin-inline: 1.55%;
+	padding: 2px clamp(6px, 1.35vw, 22px);
+	background: #eda628;
+	color: #19140e;
+}
+.launcher-footer p { margin: 0; font-size: clamp(.69rem, 1.6vw, .9rem); font-weight: 750; }
+.launcher-footer span {
+	margin-left: auto;
+	font-family: "Arial Black", system-ui, sans-serif;
+	font-size: clamp(1rem, 3vw, 2.1rem);
+	line-height: 1;
+	font-weight: 1000;
+	white-space: nowrap;
+}
+@media (max-aspect-ratio: 4/5) {
+	.launcher-frame { background-size: auto 100%; }
+	#launcherTitle { width: min(65vw, 340px); }
+}
+@media (forced-colors: active) {
+	.launcher-profiles input:checked + span { color: HighlightText; background: Highlight; forced-color-adjust: none; }
+}

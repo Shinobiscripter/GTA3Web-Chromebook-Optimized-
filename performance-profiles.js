@@ -7,20 +7,23 @@
 		quality: { width: 1920, height: 1080 },
 	};
 	const preferenceKey = "gta3web-performance-profile";
-	const select = document.getElementById("performanceProfile");
+	const options = document.querySelectorAll('input[name="performanceProfile"]');
 	const play = document.getElementById("startGame");
 	const launcher = document.getElementById("launchOverlay");
 	const loading = document.getElementById("loadingOverlay");
 
 	try {
 		const saved = localStorage.getItem(preferenceKey);
-		if (Object.hasOwn(profiles, saved)) select.value = saved;
+		for (const option of options) {
+			if (option.value === saved) option.checked = true;
+		}
 	} catch {
 		// Play still works when storage is blocked.
 	}
 
 	play.addEventListener("click", () => {
-		const id = Object.hasOwn(profiles, select.value) ? select.value : "celeron";
+		const selected = Array.from(options).find((option) => option.checked)?.value;
+		const id = Object.hasOwn(profiles, selected) ? selected : "celeron";
 		const cap = profiles[id];
 		const width = Math.max(1, window.innerWidth);
 		const height = Math.max(1, window.innerHeight);
