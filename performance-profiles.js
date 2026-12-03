@@ -48,6 +48,7 @@
 		play.disabled = true;
 		launcher.hidden = true;
 		loading.hidden = false;
+		document.getElementById("loadingStatus").focus({ preventScroll: true });
 		const engine = document.createElement("script");
 		engine.src = "re3.js";
 		engine.addEventListener("error", () => {
