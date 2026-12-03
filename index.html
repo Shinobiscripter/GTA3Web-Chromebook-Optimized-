@@ -1,8 +1,9 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>re3 web port</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA III Web</title>
 <style>
 	html, body {
 		margin: 0;
@@ -14,8 +15,11 @@
 	}
 	#canvas {
 		display: block;
-		width: 100vw;
-		height: 100vh;
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		width: min(100vw, calc(100vh * var(--game-aspect, 1000)));
+		height: min(100vh, calc(100vw * var(--game-inverse-aspect, 1000)));
 		outline: none;
 		touch-action: none;
 	}
@@ -86,14 +90,71 @@
 		font-size: 12px;
 		color: #888;
 	}
+	#launchOverlay {
+		position: fixed;
+		inset: 0;
+		z-index: 901;
+		display: grid;
+		place-items: center;
+		overflow: auto;
+		padding: 1rem;
+		box-sizing: border-box;
+		background: #11151b;
+		color: #f2f5fa;
+		font: 1rem/1.45 system-ui, sans-serif;
+	}
+	#launchOverlay[hidden], #loadingOverlay[hidden] { display: none; }
+	#launchOverlay section {
+		width: min(100%, 25rem);
+		padding: 1.25rem;
+		box-sizing: border-box;
+		background: #1c2430;
+		border: 1px solid #496078;
+		border-radius: 0.7rem;
+	}
+	#launchOverlay h1 { margin-top: 0; }
+	#launchOverlay select, #launchOverlay button {
+		display: block;
+		font: inherit;
+		padding: .6rem;
+		width: 100%;
+		margin-top: .5rem;
+	}
+	#launchOverlay button {
+		background: #a9d4ff;
+		color: #11151b;
+		border: 0;
+		border-radius: .3rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	#launchOverlay small { display: block; margin-top: 1rem; color: #d2deec; }
+	#launchOverlay select:focus-visible, #launchOverlay button:focus-visible {
+		outline: 3px solid #a9d4ff;
+		outline-offset: 2px;
+	}
 </style>
 </head>
 <body>
-<canvas id="canvas"></canvas>
-<div id="loadingOverlay">
+<canvas id="canvas" aria-label="GTA III game"></canvas>
+<main id="launchOverlay">
+	<section aria-labelledby="launcherTitle">
+		<h1 id="launcherTitle">GTA III Web</h1>
+		<label for="performanceProfile">Performance profile</label>
+		<select id="performanceProfile" aria-describedby="profileHint">
+			<option value="celeron">Celeron · up to 640 × 360</option>
+			<option value="balanced">Balanced · up to 960 × 540</option>
+			<option value="quality">Quality · up to 1920 × 1080</option>
+		</select>
+		<p id="profileHint">Controls render resolution. Reload to change profiles.</p>
+		<button id="startGame" type="button">Play</button>
+		<small>Web port by woahhcrackers<br>Chromebook optimization by Abool</small>
+	</section>
+</main>
+<div id="loadingOverlay" hidden>
 	<div class="spinner"></div>
-	<div id="loadingStatus">Starting up...</div>
-	<div id="loadingHint">First load can take a few minutes (~860MB of game assets) - this is not frozen, keep this tab open.</div>
+	<div id="loadingStatus" role="status">Starting up...</div>
+	<div id="loadingHint">The game downloads startup data first and streams other assets as needed. Keep this tab open.</div>
 </div>
 <div id="crashOverlay">
 	<h1 id="crashTitle">The game has crashed</h1>
@@ -179,6 +240,6 @@
 		showCrash('Unhandled promise rejection', r && r.stack ? r.stack : msg);
 	});
 </script>
-<script src="re3.js"></script>
+<script src="performance-profiles.js"></script>
 </body>
 </html>
